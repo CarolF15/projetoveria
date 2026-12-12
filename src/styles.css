@@ -82,7 +82,9 @@
   --color-men: var(--men);
   --color-hero-wash: var(--hero-wash);
   --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Bodoni Moda", Georgia, serif;
 }
 
 :root {
@@ -116,6 +118,7 @@
   --input: oklch(0.906 0.01 300);
   --ring: oklch(0.44 0.125 301);
   --shadow-soft: 0 8px 25px oklch(0.282 0.037 239 / 0.045);
+  --shadow-lift: 0 16px 32px -18px oklch(0.282 0.037 239 / 0.28);
   --men: oklch(0.55 0.037 239);
   --hero-wash: oklch(0.955 0.014 300);
   --chart-1: oklch(0.44 0.125 301);
@@ -174,10 +177,97 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
+    min-width: 280px;
+    overflow-x: hidden;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes veria-header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes veria-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes veria-image-in {
+  from {
+    opacity: 0.75;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes veria-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    animation: veria-header-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .banner-image {
+    animation: veria-image-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .banner-copy {
+    animation: veria-copy-in 650ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .scroll-reveal {
+      animation: veria-reveal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

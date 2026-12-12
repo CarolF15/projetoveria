@@ -67,7 +67,7 @@ function Segmented<T extends string>({
             aria-pressed={value === o.value}
             onClick={() => onChange(o.value)}
             className={cn(
-              "rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors",
+              "rounded-md px-3.5 py-1.5 text-sm font-medium transition-all duration-200 motion-safe:active:scale-[0.97]",
               value === o.value
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground",
@@ -98,7 +98,7 @@ function KindBadge({ kind }: { kind: StageKind }) {
 
 function Kpi({ label, value, hint }: { label: string; value: ReactNode; hint: string }) {
   return (
-    <div className="rounded-lg border border-border bg-card p-5">
+    <div className="scroll-reveal rounded-lg border border-border bg-card p-5 transition-[transform,border-color,box-shadow] duration-300 hover:border-lavender hover:shadow-soft motion-safe:hover:-translate-y-0.5">
       <p className="text-xs font-medium text-muted-foreground">{label}</p>
       <p className="mt-2 font-bold tabular-nums text-3xl tracking-tight">{value}</p>
       <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
@@ -199,7 +199,7 @@ export function Dashboard() {
           <button
             type="button"
             onClick={() => applyDataset(DEMO_DATASET, null)}
-            className="inline-flex items-center gap-2 rounded-md border border-input bg-card px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary"
+            className="inline-flex items-center gap-2 rounded-md border border-input bg-card px-4 py-2 text-sm font-semibold transition-all duration-200 hover:border-primary hover:text-primary hover:shadow-soft motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98]"
           >
             <RotateCcw className="size-4" />
             Restaurar dados de demonstração
@@ -256,7 +256,7 @@ export function Dashboard() {
                     aria-pressed={on}
                     onClick={() => toggleGroup(g)}
                     className={cn(
-                      "inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-sm font-medium transition-colors",
+                      "inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:border-lavender motion-safe:active:scale-[0.97]",
                       on ? "border-input bg-card" : "border-border bg-secondary text-muted-foreground",
                     )}
                   >
@@ -475,11 +475,11 @@ export function Dashboard() {
               onDragLeave={() => setDragging(false)}
               onDrop={onDrop}
               className={cn(
-                "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors focus-within:border-primary",
+                "group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-10 text-center transition-[border-color,background-color,transform] duration-200 focus-within:border-primary motion-safe:hover:-translate-y-0.5",
                 dragging ? "border-primary bg-lilac" : "border-lavender bg-lilac/40 hover:bg-lilac",
               )}
             >
-              <Upload className="size-6 text-primary" />
+              <Upload className="size-6 text-primary transition-transform duration-200 motion-safe:group-hover:-translate-y-1" />
               <span className="font-semibold">Selecionar arquivo CSV</span>
               <span className="text-sm text-muted-foreground">ou arraste o arquivo para esta área</span>
               <input
@@ -562,9 +562,12 @@ function FunnelView({
               const count = step.count(g);
               const share = base(g) > 0 ? count / base(g) : 0;
               return (
-                <div key={g} className="grid grid-cols-[5.5rem_minmax(0,1fr)_7.5rem] items-center gap-3 text-sm">
+                <div
+                  key={g}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 text-xs sm:grid-cols-[5.5rem_minmax(0,1fr)_7.5rem] sm:text-sm"
+                >
                   <span className="truncate text-muted-foreground">{g}</span>
-                  <div className="h-5 overflow-hidden rounded-sm bg-secondary">
+                  <div className="col-span-2 row-start-2 h-5 overflow-hidden rounded-sm bg-secondary sm:col-span-1 sm:row-start-auto">
                     <div
                       className={cn("h-full rounded-sm transition-[width] duration-500", colorOf(g))}
                       style={{ width: `${Math.min(100, share * 100)}%` }}

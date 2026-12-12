@@ -5,13 +5,14 @@ import { type ReactNode } from "react";
 import { DISCLAIMER, NAV } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
-export const btnPrimary =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 text-[13px] font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-export const btnSecondary =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-md border border-input bg-card px-5 text-[13px] font-semibold text-foreground shadow-xs transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const buttonMotion =
+  "group min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-center text-[13px] font-semibold transition-[transform,background-color,border-color,box-shadow,color] duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 motion-safe:group-hover:[&_svg]:translate-x-0.5";
+
+export const btnPrimary = `inline-flex w-full rounded-md bg-primary text-primary-foreground shadow-sm hover:bg-primary-strong hover:shadow-soft min-[420px]:w-auto ${buttonMotion}`;
+export const btnSecondary = `inline-flex w-full rounded-md border border-input bg-card text-foreground shadow-xs hover:border-lavender hover:bg-accent hover:shadow-soft min-[420px]:w-auto ${buttonMotion}`;
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-[1200px] px-5 sm:px-10", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-[1200px] px-4 sm:px-8 lg:px-10", className)}>{children}</div>;
 }
 
 export function LogoMark({ className }: { className?: string }) {
@@ -35,31 +36,32 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 
 export function SiteHeader() {
   return (
-    <header className="relative z-20 border-b border-border bg-card">
-      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-6 px-5 sm:px-11 xl:h-20 xl:flex-nowrap">
-        <Link to="/" aria-label="VÉRIA, início" className="flex shrink-0 items-center gap-2.5 py-3 xl:py-0">
-          <LogoMark className="h-10 w-9" />
-          <span className="text-[26px] font-extrabold leading-tight">
+    <header className="site-header relative z-20 border-b border-border bg-card">
+      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-6 px-4 sm:px-8 lg:px-11 xl:h-20 xl:flex-nowrap">
+        <Link
+          to="/"
+          aria-label="VÉRIA, início"
+          className="group flex shrink-0 items-center gap-2.5 py-3 xl:py-0"
+        >
+          <LogoMark className="h-10 w-9 transition-transform duration-300 motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-105" />
+          <span className="font-brand text-[30px] font-semibold leading-none tracking-[0.025em]">
             VÉRIA
-            <span className="mt-0.5 block text-[8px] font-semibold tracking-wide text-muted-foreground">
+            <span className="mt-1.5 block font-sans text-[8px] font-semibold tracking-wide text-muted-foreground">
               INTELIGÊNCIA ARTIFICIAL COM EQUIDADE
             </span>
           </span>
         </Link>
         <nav
           aria-label="Navegação principal"
-          className="flex w-full flex-wrap items-stretch gap-x-5 border-t border-border xl:h-full xl:w-auto xl:flex-nowrap xl:gap-x-6 xl:border-0"
+          className="flex w-full flex-wrap items-stretch gap-x-4 border-t border-border sm:gap-x-5 xl:h-full xl:w-auto xl:flex-nowrap xl:gap-x-6 xl:border-0"
         >
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               activeOptions={{ exact: true }}
-              className="relative flex h-11 items-center whitespace-nowrap text-[13px] font-semibold text-muted-foreground transition-colors hover:text-primary xl:h-full"
-              activeProps={{
-                className:
-                  "text-primary after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-primary",
-              }}
+              className="relative flex h-11 items-center whitespace-nowrap text-xs font-semibold text-muted-foreground transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 hover:text-primary hover:after:scale-x-100 sm:text-[13px] xl:h-full"
+              activeProps={{ className: "text-primary after:scale-x-100" }}
             >
               {item.label}
             </Link>
@@ -76,7 +78,7 @@ export function SiteFooter() {
       <Container className="flex flex-wrap items-center justify-between gap-5 pb-6 pt-8">
         <div className="flex flex-wrap items-center gap-2.5">
           <LogoMark className="w-6" />
-          <strong className="text-xl font-extrabold">VÉRIA</strong>
+          <strong className="font-brand text-2xl font-semibold tracking-[0.025em]">VÉRIA</strong>
           <span className="ml-1.5 border-l border-border pl-4 text-xs text-muted-foreground">
             Tecnologia a serviço de oportunidades mais justas.
           </span>
@@ -138,15 +140,17 @@ export function Banner({
         width={width}
         height={height}
         fetchPriority="high"
-        className="block h-auto w-full md:absolute md:inset-0 md:-z-10 md:size-full md:object-cover md:object-right"
+        className="banner-image block h-auto w-full md:absolute md:inset-0 md:-z-10 md:size-full md:object-cover md:object-right"
       />
       <Container
         className={cn(
-          "flex flex-col justify-center py-9 md:py-10",
+          "flex flex-col justify-center py-8 sm:py-9 md:py-10",
           size === "hero" ? "md:min-h-[min(56.25vw,640px)]" : "md:min-h-[min(42.8vw,420px)]",
         )}
       >
-        <div className={size === "hero" ? "md:max-w-[46%]" : "md:max-w-[37%] lg:max-w-[40%]"}>{children}</div>
+        <div className={cn("banner-copy", size === "hero" ? "md:max-w-[46%]" : "md:max-w-[37%] lg:max-w-[40%]")}>
+          {children}
+        </div>
       </Container>
       <span className="absolute right-3 top-3 bg-foreground/60 px-2 py-0.5 text-[10px] text-primary-foreground md:bottom-3 md:top-auto">
         Imagem ilustrativa gerada por IA
@@ -206,7 +210,7 @@ export function SectionHeading({
   children?: ReactNode;
 }) {
   return (
-    <div className="max-w-2xl">
+    <div className="scroll-reveal max-w-2xl">
       {kicker ? <Eyebrow>{kicker}</Eyebrow> : null}
       <h2 className="mt-2 text-[1.6rem] font-bold leading-snug tracking-tight text-balance">{title}</h2>
       {children ? (
@@ -217,7 +221,11 @@ export function SectionHeading({
 }
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("rounded-lg border border-border bg-card p-6", className)}>{children}</div>;
+  return (
+    <div className={cn("scroll-reveal rounded-lg border border-border bg-card p-6 transition-colors duration-300 hover:border-lavender", className)}>
+      {children}
+    </div>
+  );
 }
 
 export function Disclaimer({ className }: { className?: string }) {
@@ -237,7 +245,7 @@ export function Disclaimer({ className }: { className?: string }) {
 
 export function NextStep({ to, label }: { to: (typeof NAV)[number]["to"]; label: string }) {
   return (
-    <Container className="mt-14">
+    <Container className="scroll-reveal mt-14">
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-[13px] text-muted-foreground">
         <span>Continue explorando</span>
         <Link to={to} className="group inline-flex items-center gap-2 text-sm font-semibold text-primary">

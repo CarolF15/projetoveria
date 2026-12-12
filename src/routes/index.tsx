@@ -80,7 +80,9 @@ function Index() {
           <Sparkles className="size-3" />
           IDEATHON LATAM HER 2026
         </span>
-        <h1 className="mt-5 text-5xl font-extrabold leading-[1.1] lg:text-[66px]">VÉRIA</h1>
+        <h1 className="mt-5 font-brand text-[54px] font-semibold leading-none tracking-[0.025em] lg:text-[70px]">
+          VÉRIA
+        </h1>
         <p className="mb-5 mt-2 text-2xl font-semibold leading-snug text-primary lg:text-[28px]">
           Inteligência Artificial
           <br />
@@ -91,7 +93,7 @@ function Index() {
           Uma camada de auditoria independente para sistemas de recrutamento e ATS, para que pessoas
           possam investigar e agir com responsabilidade.
         </p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col gap-2 min-[420px]:flex-row min-[420px]:flex-wrap">
           <Link to="/demonstracao" className={btnPrimary}>
             Explorar Demonstração
             <ArrowRight className="size-4" />
@@ -114,8 +116,8 @@ function Index() {
           <ol className="grid flex-1 gap-5 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between lg:gap-3">
             {FLOW.map((step, i) => (
               <li key={step.title} className="contents">
-                <div className="flex items-center gap-3 text-[13px] font-bold">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-md bg-secondary text-primary">
+                <div className="group flex items-center gap-3 text-[13px] font-bold">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-md bg-secondary text-primary transition-[transform,background-color] duration-300 group-hover:bg-accent motion-safe:group-hover:-translate-y-1">
                     <step.icon className="size-[19px]" />
                   </span>
                   <span>
@@ -143,15 +145,18 @@ function Index() {
               A VÉRIA não escolhe quem deve ser contratado. Ela ajuda a fazer as perguntas certas.
             </p>
           </div>
-          <Link to="/problema" className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
+          <Link to="/problema" className="group inline-flex items-center gap-2 text-sm font-semibold text-primary">
             Entenda o problema
-            <ArrowUpRight className="size-4" />
+            <ArrowUpRight className="size-4 transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
           </Link>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {FEATURES.map((f) => (
-            <div key={f.title} className="rounded-lg border border-border bg-card p-6">
-              <span className="grid size-10 place-items-center rounded-md bg-secondary text-primary">
+            <div
+              key={f.title}
+              className="scroll-reveal group rounded-lg border border-border bg-card p-6 transition-[transform,border-color,box-shadow] duration-300 hover:border-lavender hover:shadow-lift motion-safe:hover:-translate-y-1"
+            >
+              <span className="grid size-10 place-items-center rounded-md bg-secondary text-primary transition-transform duration-300 motion-safe:group-hover:-rotate-3 motion-safe:group-hover:scale-110">
                 <f.icon className="size-[19px]" />
               </span>
               <h3 className="mb-2 mt-4.5 text-base font-bold">{f.title}</h3>
@@ -162,7 +167,7 @@ function Index() {
       </Container>
 
       <section className="bg-secondary py-11">
-        <Container className="flex items-center gap-7">
+        <Container className="scroll-reveal flex items-center gap-7">
           <Quote aria-hidden="true" className="hidden size-10 shrink-0 text-primary sm:block" />
           <div>
             <p className="max-w-[860px] text-xl font-semibold leading-relaxed sm:text-[22px]">
@@ -178,7 +183,7 @@ function Index() {
 
       <Container className="pt-14">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <div className="border-l-[3px] border-primary bg-secondary p-6">
+          <div className="scroll-reveal border-l-[3px] border-primary bg-secondary p-6">
             <h2 className="text-[17px] font-bold">O que a VÉRIA não faz</h2>
             <ul className="mt-3 grid gap-2 text-[13px] text-muted-foreground">
               {LIMITS.map((l) => (
@@ -191,7 +196,7 @@ function Index() {
             <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
               {NAV.filter((item) => item.to !== "/").map((item) => (
                 <li key={item.to} className="border-t border-border">
-                  <Link to={item.to} className="group flex items-center justify-between gap-4 py-4">
+                  <Link to={item.to} className="group flex items-center justify-between gap-4 py-4 transition-colors hover:text-primary">
                     <span>
                       <span className="block text-xs font-extrabold text-primary">{item.n}</span>
                       <span className="mt-1 block font-bold">{item.label}</span>

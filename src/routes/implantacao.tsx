@@ -104,7 +104,7 @@ function Implantacao() {
             <div
               key={p.name}
               className={cn(
-                "flex flex-col rounded-lg border p-7 shadow-soft",
+                "scroll-reveal flex flex-col rounded-lg border p-7 shadow-soft transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:border-lavender hover:shadow-lift",
                 p.featured ? "border-lavender border-l-4 border-l-primary bg-secondary" : "border-border bg-card",
               )}
             >

@@ -82,7 +82,7 @@ function Problema() {
       <Container className="mt-20">
         <div className="border-l-[3px] border-primary bg-secondary p-8 sm:p-10">
           <p className="text-[11px] font-extrabold uppercase tracking-wide text-primary">Responsabilidade</p>
-          <h2 className="mt-3 max-w-3xl font-bold text-3xl leading-tight text-balance sm:text-4xl">
+          <h2 className="mt-3 max-w-3xl text-[clamp(1.3rem,7.5vw,1.875rem)] font-bold leading-tight text-balance sm:text-4xl">
             A responsabilidade pela contratação permanece com a empresa contratante.
           </h2>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
