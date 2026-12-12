@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Bot, FileSpreadsheet, LayoutDashboard, MonitorCheck, ServerOff, Users } from "lucide-react";
 
 import { Card, Container, NextStep, PageIntro, SectionHeading } from "@/components/site";
+import photo from "@/assets/veria-como-funciona.jpg.asset.json";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/como-funciona")({
@@ -45,6 +46,7 @@ function ComoFunciona() {
         eyebrow="Como Funciona"
         title="Critérios simples, auditáveis e explicáveis a qualquer pessoa do RH."
         lead="A metodologia da VÉRIA usa indicadores reconhecidos e mostra a conta por trás de cada número. Nada de caixa-preta para auditar uma caixa-preta."
+        image={{ src: photo.url, alt: "Duas analistas observando gráficos comparativos em um notebook" }}
       />
 
       <Container className="mt-16">

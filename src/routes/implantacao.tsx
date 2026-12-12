@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 
 import { Card, Container, NextStep, PageIntro, SectionHeading } from "@/components/site";
+import photo from "@/assets/veria-implantacao.jpg.asset.json";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -91,6 +92,7 @@ function Implantacao() {
         eyebrow="Implantação e Custos"
         title="Do primeiro relatório ao plano de ação em três semanas."
         lead="A VÉRIA trabalha com os relatórios que o seu ATS já exporta. Isso mantém a implantação curta e o custo de infraestrutura próximo de zero."
+        image={{ src: photo.url, alt: "Gestora apresentando um cronograma em três etapas a uma colega" }}
       />
 
       <Container className="mt-16">

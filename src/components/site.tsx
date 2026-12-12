@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Info, Menu, ShieldCheck, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { ArrowRight, Info, ShieldCheck } from "lucide-react";
+import { type ReactNode } from "react";
 
 import { DISCLAIMER, NAV } from "@/lib/nav";
 import { cn } from "@/lib/utils";
@@ -34,16 +34,10 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 }
 
 export function SiteHeader() {
-  const [open, setOpen] = useState(false);
   return (
     <header className="relative z-20 border-b border-border bg-card">
-      <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-6 px-5 sm:px-11">
-        <Link
-          to="/"
-          aria-label="VÉRIA, início"
-          onClick={() => setOpen(false)}
-          className="flex shrink-0 items-center gap-2.5"
-        >
+      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-6 px-5 sm:px-11 xl:h-20 xl:flex-nowrap">
+        <Link to="/" aria-label="VÉRIA, início" className="flex shrink-0 items-center gap-2.5 py-3 xl:py-0">
           <LogoMark className="h-10 w-9" />
           <span className="text-[26px] font-extrabold leading-tight">
             VÉRIA
@@ -52,13 +46,16 @@ export function SiteHeader() {
             </span>
           </span>
         </Link>
-        <nav aria-label="Navegação principal" className="hidden h-full items-center gap-6 xl:flex">
+        <nav
+          aria-label="Navegação principal"
+          className="flex w-full flex-wrap items-stretch gap-x-5 border-t border-border xl:h-full xl:w-auto xl:flex-nowrap xl:gap-x-6 xl:border-0"
+        >
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               activeOptions={{ exact: true }}
-              className="relative flex h-full items-center whitespace-nowrap text-[13px] font-semibold text-muted-foreground transition-colors hover:text-primary"
+              className="relative flex h-11 items-center whitespace-nowrap text-[13px] font-semibold text-muted-foreground transition-colors hover:text-primary xl:h-full"
               activeProps={{
                 className:
                   "text-primary after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-primary",
@@ -68,37 +65,7 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <button
-          type="button"
-          className="inline-flex size-10 items-center justify-center rounded-md hover:bg-accent xl:hidden"
-          aria-expanded={open}
-          aria-controls="menu-movel"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
       </div>
-      {open ? (
-        <nav
-          id="menu-movel"
-          aria-label="Navegação principal"
-          className="grid gap-1 border-t border-border px-5 pb-5 pt-3 sm:grid-cols-2 sm:px-11 xl:hidden"
-        >
-          {NAV.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              activeOptions={{ exact: true }}
-              onClick={() => setOpen(false)}
-              className="rounded-md px-3 py-3 text-sm font-semibold text-muted-foreground"
-              activeProps={{ className: "bg-secondary text-primary" }}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      ) : null}
     </header>
   );
 }
@@ -148,26 +115,66 @@ export function SiteFooter() {
   );
 }
 
+export function Photo({
+  src,
+  alt,
+  width,
+  height,
+  className,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  className?: string;
+}) {
+  return (
+    <figure className={cn("relative overflow-hidden rounded-lg border border-border shadow-soft", className)}>
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        fetchPriority="high"
+        className="block h-auto w-full"
+      />
+      <figcaption className="absolute bottom-2 right-2 bg-foreground/60 px-2 py-0.5 text-[10px] text-primary-foreground">
+        Imagem ilustrativa gerada por IA
+      </figcaption>
+    </figure>
+  );
+}
+
 export function PageIntro({
   n,
   eyebrow,
   title,
   lead,
+  image,
 }: {
   n: string;
   eyebrow: string;
   title: string;
   lead: string;
+  image?: { src: string; alt: string };
 }) {
   return (
-    <Container className="pb-2 pt-11">
-      <Eyebrow>
-        {n} · {eyebrow}
-      </Eyebrow>
-      <h1 className="mt-3 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl">
-        {title}
-      </h1>
-      <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">{lead}</p>
+    <Container
+      className={cn(
+        "pb-2 pt-11",
+        image && "grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-12",
+      )}
+    >
+      <div>
+        <Eyebrow>
+          {n} · {eyebrow}
+        </Eyebrow>
+        <h1 className="mt-3 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl">
+          {title}
+        </h1>
+        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">{lead}</p>
+      </div>
+      {image ? <Photo src={image.src} alt={image.alt} width={1536} height={1024} /> : null}
     </Container>
   );
 }

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Bot, Users } from "lucide-react";
 
 import { Card, Container, NextStep, PageIntro, SectionHeading } from "@/components/site";
+import photo from "@/assets/veria-recomendacoes.jpg.asset.json";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/recomendacoes")({
@@ -94,6 +95,7 @@ function Recomendacoes() {
         eyebrow="Recomendações"
         title="Um alerta é o começo de uma investigação. Aqui está o roteiro."
         lead="Trilhas de ação para apurar causas, dialogar com fornecedores e registrar decisões, separadas por tipo de etapa."
+        image={{ src: photo.url, alt: "Três profissionais de RH discutindo relatórios em uma mesa de reunião" }}
       />
 
       <Container className="mt-16">

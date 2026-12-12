@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { Card, Container, PageIntro, SectionHeading, btnPrimary, btnSecondary } from "@/components/site";
+import photo from "@/assets/veria-impacto.jpg.asset.json";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/impacto")({
@@ -35,6 +36,7 @@ function Impacto() {
         eyebrow="Impacto"
         title="Processos mais justos para as pessoas e mais seguros para a empresa."
         lead="O resultado da auditoria aparece em duas frentes: nas oportunidades que se abrem e na solidez da governança de quem contrata."
+        image={{ src: photo.url, alt: "Quatro profissionais de tecnologia de diferentes idades sorrindo em um escritório" }}
       />
 
       <Container className="mt-16 grid gap-5 md:grid-cols-2">

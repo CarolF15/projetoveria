@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Database, Layers, Waypoints } from "lucide-react";
 
 import { Card, Container, NextStep, PageIntro, SectionHeading } from "@/components/site";
+import photo from "@/assets/veria-problema.jpg.asset.json";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/problema")({
@@ -46,6 +47,7 @@ function Problema() {
         eyebrow="O Problema"
         title="Sistemas de triagem aprendem com o passado. E o passado nem sempre foi equitativo."
         lead="A automação trouxe velocidade e consistência ao recrutamento. Ela também pode carregar, sem intenção de ninguém, assimetrias que já existiam nos dados. Auditar é a forma de saber."
+        image={{ src: photo.url, alt: "Recrutadora analisando currículos impressos ao lado de um monitor" }}
       />
 
       <Container className="mt-16">
