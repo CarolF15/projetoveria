@@ -72,7 +72,7 @@ const FLOW = [
 function Track({ title, items, n }: { title: string; items: string[]; n: number }) {
   return (
     <Card className="h-full">
-      <span className="font-mono text-sm text-primary">Trilha {n}</span>
+      <span className="font-semibold tabular-nums text-sm text-primary">Trilha {n}</span>
       <h3 className="mt-2 text-lg font-semibold leading-snug">{title}</h3>
       <ul className="mt-4 grid gap-2.5 text-sm leading-relaxed text-muted-foreground">
         {items.map((item) => (
@@ -127,8 +127,8 @@ function Recomendacoes() {
         </SectionHeading>
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {FLOW.map((f, i) => (
-            <li key={f.status} className="rounded-2xl bg-lilac p-6">
-              <span className="font-mono text-xs text-primary">0{i + 1}</span>
+            <li key={f.status} className="rounded-lg bg-lilac p-6">
+              <span className="font-semibold tabular-nums text-xs text-primary">0{i + 1}</span>
               <p className="mt-2 font-semibold">{f.status}</p>
               <p className="mt-1 text-sm text-muted-foreground">{f.text}</p>
             </li>

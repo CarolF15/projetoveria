@@ -38,7 +38,7 @@ const STATUS_STYLE: Record<Status, string> = {
   revisado: "bg-ok-soft text-ok",
 };
 const KIND_LABEL: Record<StageKind, string> = { ia: "Etapa automatizada (IA)", humana: "Etapa humana" };
-const GROUP_COLORS = ["bg-primary", "bg-navy", "bg-lavender", "bg-attention"];
+const GROUP_COLORS = ["bg-primary", "bg-men", "bg-lavender", "bg-attention"];
 const threshold = formatRatio(IMPACT_THRESHOLD);
 
 function isStatus(value: string): value is Status {
@@ -59,7 +59,7 @@ function Segmented<T extends string>({
   return (
     <div role="group" aria-label={label}>
       <p className="mb-1.5 text-xs font-medium text-muted-foreground">{label}</p>
-      <div className="inline-flex flex-wrap gap-1 rounded-full border border-border bg-card p-1">
+      <div className="inline-flex flex-wrap gap-1 rounded-md border border-border bg-card p-1">
         {options.map((o) => (
           <button
             key={o.value}
@@ -67,9 +67,9 @@ function Segmented<T extends string>({
             aria-pressed={value === o.value}
             onClick={() => onChange(o.value)}
             className={cn(
-              "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+              "rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors",
               value === o.value
-                ? "bg-navy text-navy-foreground"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -86,7 +86,7 @@ function KindBadge({ kind }: { kind: StageKind }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium",
+        "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium",
         kind === "ia" ? "bg-lilac text-primary-strong" : "bg-secondary text-muted-foreground",
       )}
     >
@@ -98,9 +98,9 @@ function KindBadge({ kind }: { kind: StageKind }) {
 
 function Kpi({ label, value, hint }: { label: string; value: ReactNode; hint: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-lg border border-border bg-card p-5">
       <p className="text-xs font-medium text-muted-foreground">{label}</p>
-      <p className="mt-2 font-mono text-3xl font-medium tracking-tight">{value}</p>
+      <p className="mt-2 font-bold tabular-nums text-3xl tracking-tight">{value}</p>
       <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
     </div>
   );
@@ -180,15 +180,15 @@ export function Dashboard() {
 
   return (
     <div className="grid gap-8">
-      <Disclaimer className="sticky top-[4.5rem] z-30 shadow-soft" />
+      <Disclaimer className="sticky top-3 z-30 shadow-soft" />
 
       {/* Cabeçalho do processo */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          <p className="text-[11px] font-extrabold uppercase tracking-wide text-muted-foreground">
             Processo seletivo
           </p>
-          <h2 className="mt-1 font-display text-3xl font-medium tracking-tight">{dataset.process}</h2>
+          <h2 className="mt-1 font-bold text-3xl tracking-tight">{dataset.process}</h2>
           <p className="mt-1 text-sm text-muted-foreground" data-testid="fonte-dados">
             {fileName === null
               ? "Fonte: dados demonstrativos fictícios"
@@ -199,7 +199,7 @@ export function Dashboard() {
           <button
             type="button"
             onClick={() => applyDataset(DEMO_DATASET, null)}
-            className="inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary"
+            className="inline-flex items-center gap-2 rounded-md border border-input bg-card px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary"
           >
             <RotateCcw className="size-4" />
             Restaurar dados de demonstração
@@ -256,8 +256,8 @@ export function Dashboard() {
                     aria-pressed={on}
                     onClick={() => toggleGroup(g)}
                     className={cn(
-                      "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors",
-                      on ? "border-navy/25 bg-card" : "border-border bg-secondary text-muted-foreground",
+                      "inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-sm font-medium transition-colors",
+                      on ? "border-input bg-card" : "border-border bg-secondary text-muted-foreground",
                     )}
                   >
                     <span className={cn("size-2.5 rounded-full", on ? colorOf(g) : "bg-border")} />
@@ -271,7 +271,7 @@ export function Dashboard() {
 
         <div className="mt-8">
           {visibleStages.length === 0 ? (
-            <p className="rounded-xl bg-secondary px-4 py-6 text-center text-sm text-muted-foreground">
+            <p className="rounded-lg bg-secondary px-4 py-6 text-center text-sm text-muted-foreground">
               Nenhuma etapa deste tipo no processo carregado.
             </p>
           ) : view === "taxas" ? (
@@ -281,7 +281,7 @@ export function Dashboard() {
                   key={stage.name}
                   data-testid={`etapa-${stage.name}`}
                   className={cn(
-                    "rounded-xl border p-5",
+                    "rounded-lg border p-5",
                     stage.alert ? "border-attention/40 bg-attention-soft/40" : "border-border",
                   )}
                 >
@@ -296,14 +296,14 @@ export function Dashboard() {
                         <div key={g.group}>
                           <div className="flex items-baseline justify-between gap-3 text-sm">
                             <span className="font-medium">{g.group}</span>
-                            <span className="font-mono text-muted-foreground">
+                            <span className="font-semibold tabular-nums text-muted-foreground">
                               {formatInt(g.approved)} de {formatInt(g.entered)} ·{" "}
                               <span className="font-medium text-foreground">{formatPercent(g.rate)}</span>
                             </span>
                           </div>
-                          <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-secondary">
+                          <div className="mt-1.5 h-3 overflow-hidden rounded-sm bg-secondary">
                             <div
-                              className={cn("h-full rounded-full transition-[width] duration-500", colorOf(g.group))}
+                              className={cn("h-full rounded-sm transition-[width] duration-500", colorOf(g.group))}
                               style={{ width: `${Math.min(100, g.rate * 100)}%` }}
                             />
                           </div>
@@ -313,24 +313,24 @@ export function Dashboard() {
                   <dl className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-4 text-sm">
                     <div>
                       <dt className="text-xs text-muted-foreground">Diferença</dt>
-                      <dd className="font-mono font-medium">{formatPp(stage.gapPp)}</dd>
+                      <dd className="font-bold tabular-nums">{formatPp(stage.gapPp)}</dd>
                     </div>
                     <div>
                       <dt className="text-xs text-muted-foreground">Razão de impacto</dt>
-                      <dd className="font-mono font-medium">{formatRatio(stage.ratio)}</dd>
+                      <dd className="font-bold tabular-nums">{formatRatio(stage.ratio)}</dd>
                     </div>
                     <div className="ml-auto">
                       {stage.ratio === null ? (
-                        <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
+                        <span className="rounded-md bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
                           Sem base para comparação
                         </span>
                       ) : stage.alert ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-attention-soft px-3 py-1 text-xs font-semibold text-attention">
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-attention-soft px-3 py-1 text-xs font-semibold text-attention">
                           <TriangleAlert className="size-3.5" />
                           Abaixo de {threshold} — investigar
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-3 py-1 text-xs font-semibold text-ok">
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-ok-soft px-3 py-1 text-xs font-semibold text-ok">
                           <CircleCheck className="size-3.5" />
                           Dentro da referência
                         </span>
@@ -353,7 +353,7 @@ export function Dashboard() {
 
       {/* Alertas */}
       <section aria-labelledby="alertas-titulo">
-        <h2 id="alertas-titulo" className="font-display text-2xl font-medium tracking-tight">
+        <h2 id="alertas-titulo" className="font-bold text-2xl tracking-tight">
           Alertas explicáveis
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -361,7 +361,7 @@ export function Dashboard() {
           humana, não uma conclusão.
         </p>
         {alerts.length === 0 ? (
-          <p className="mt-5 flex items-center gap-2 rounded-xl border border-border bg-ok-soft px-4 py-4 text-sm text-ok">
+          <p className="mt-5 flex items-center gap-2 rounded-lg border border-border bg-ok-soft px-4 py-4 text-sm text-ok">
             <CircleCheck className="size-4 shrink-0" />
             Nenhuma etapa abaixo da referência de {threshold} neste processo.
           </p>
@@ -373,11 +373,16 @@ export function Dashboard() {
               const high = stage.highest;
               return (
                 <li key={stage.name} data-testid={`alerta-${stage.name}`}>
-                  <Card className="h-full">
+                  <Card
+                    className={cn(
+                      "h-full",
+                      stage.kind === "ia" && "border-lavender border-l-4 border-l-primary bg-secondary",
+                    )}
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <KindBadge kind={stage.kind} />
                       <span
-                        className={cn("rounded-full px-3 py-1 text-xs font-semibold", STATUS_STYLE[status])}
+                        className={cn("rounded-md px-3 py-1 text-xs font-semibold", STATUS_STYLE[status])}
                       >
                         {STATUS_LABEL[status]}
                       </span>
@@ -396,7 +401,7 @@ export function Dashboard() {
                         <strong>{formatRatio(stage.ratio)}</strong>, abaixo da referência de {threshold}.
                       </p>
                     ) : null}
-                    <p className="mt-3 rounded-lg bg-secondary px-3 py-2.5 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-3 rounded-md border border-border bg-background px-3 py-2.5 text-sm leading-relaxed text-muted-foreground">
                       {stage.kind === "ia"
                         ? "Próximo passo sugerido: revisar critérios e variáveis do ranqueamento com o fornecedor e fazer revisão manual às cegas de uma amostra de reprovados."
                         : "Próximo passo sugerido: verificar a padronização dos critérios de avaliação e a documentação das devolutivas desta etapa."}{" "}
@@ -433,7 +438,7 @@ export function Dashboard() {
       <Card className="p-5 sm:p-7">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <h2 className="font-display text-2xl font-medium tracking-tight">Importar seu funil em CSV</h2>
+            <h2 className="font-bold text-2xl tracking-tight">Importar seu funil em CSV</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               O arquivo é lido e calculado neste navegador. Nenhum dado é enviado a servidores. Use
               apenas contagens agregadas por etapa e grupo — sem nomes ou dados pessoais.
@@ -441,20 +446,20 @@ export function Dashboard() {
             <p className="mt-4 text-xs font-medium text-muted-foreground">Colunas obrigatórias</p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {CSV_HEADERS.map((h) => (
-                <li key={h} className="rounded-md bg-secondary px-2 py-1 font-mono text-xs">
+                <li key={h} className="rounded-md bg-secondary px-2 py-1 font-semibold tabular-nums text-xs">
                   {h}
                 </li>
               ))}
             </ul>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              <span className="font-mono">tipo_etapa</span>: “IA” ou “Humana”.{" "}
-              <span className="font-mono">entraram</span> e <span className="font-mono">aprovados</span>:
+              <span className="font-semibold tabular-nums">tipo_etapa</span>: “IA” ou “Humana”.{" "}
+              <span className="font-semibold tabular-nums">entraram</span> e <span className="font-semibold tabular-nums">aprovados</span>:
               números inteiros. A primeira etapa parte de “{FIRST_STEP_LABEL}”.
             </p>
             <button
               type="button"
               onClick={downloadTemplate}
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary"
+              className="mt-5 inline-flex items-center gap-2 rounded-md border border-input bg-card px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary"
             >
               <Download className="size-4" />
               Baixar modelo CSV
@@ -470,7 +475,7 @@ export function Dashboard() {
               onDragLeave={() => setDragging(false)}
               onDrop={onDrop}
               className={cn(
-                "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors focus-within:border-primary",
+                "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors focus-within:border-primary",
                 dragging ? "border-primary bg-lilac" : "border-lavender bg-lilac/40 hover:bg-lilac",
               )}
             >
@@ -486,7 +491,7 @@ export function Dashboard() {
               />
             </label>
             {errors.length > 0 ? (
-              <div role="alert" className="mt-4 rounded-xl border border-attention/40 bg-attention-soft px-4 py-3 text-sm">
+              <div role="alert" className="mt-4 rounded-lg border border-attention/40 bg-attention-soft px-4 py-3 text-sm">
                 <p className="font-semibold text-attention">
                   Não foi possível importar o arquivo. Os dados atuais foram mantidos.
                 </p>
@@ -500,7 +505,7 @@ export function Dashboard() {
                 ) : null}
               </div>
             ) : fileName !== null ? (
-              <p role="status" className="mt-4 flex items-center gap-2 rounded-xl bg-ok-soft px-4 py-3 text-sm text-ok">
+              <p role="status" className="mt-4 flex items-center gap-2 rounded-lg bg-ok-soft px-4 py-3 text-sm text-ok">
                 <CircleCheck className="size-4 shrink-0" />
                 {fileName} importado. Painel recalculado.
               </p>
@@ -542,7 +547,7 @@ function FunnelView({
       {steps.map((step) => (
         <li
           key={step.name}
-          className="grid gap-3 rounded-xl border border-border p-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-center"
+          className="grid gap-3 rounded-lg border border-border p-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-center"
         >
           <div>
             <p className="font-semibold">{step.name}</p>
@@ -559,13 +564,13 @@ function FunnelView({
               return (
                 <div key={g} className="grid grid-cols-[5.5rem_minmax(0,1fr)_7.5rem] items-center gap-3 text-sm">
                   <span className="truncate text-muted-foreground">{g}</span>
-                  <div className="h-5 overflow-hidden rounded-md bg-secondary">
+                  <div className="h-5 overflow-hidden rounded-sm bg-secondary">
                     <div
-                      className={cn("h-full rounded-md transition-[width] duration-500", colorOf(g))}
+                      className={cn("h-full rounded-sm transition-[width] duration-500", colorOf(g))}
                       style={{ width: `${Math.min(100, share * 100)}%` }}
                     />
                   </div>
-                  <span className="text-right font-mono">
+                  <span className="text-right font-semibold tabular-nums">
                     {formatInt(count)} <span className="text-muted-foreground">· {formatPercent(share)}</span>
                   </span>
                 </div>

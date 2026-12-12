@@ -1,61 +1,68 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Info, Menu, ShieldCheck, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
-import { DISCLAIMER, NAV, SLOGAN } from "@/lib/nav";
+import { DISCLAIMER, NAV } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 export const btnPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft transition-colors hover:bg-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 text-[13px] font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 export const btnSecondary =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-navy/20 bg-card px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-md border border-input bg-card px-5 text-[13px] font-semibold text-foreground shadow-xs transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-[1200px] px-5 sm:px-10", className)}>{children}</div>;
 }
 
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="var(--navy)" />
-      <path
-        d="M8 9.5 16 23l8-13.5"
-        fill="none"
-        stroke="var(--lavender)"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="M11.5 15.5h9" stroke="var(--primary-foreground)" strokeWidth="2" strokeLinecap="round" />
+    <svg viewBox="0 0 36 40" fill="none" className={cn("text-primary", className)} aria-hidden="true">
+      <path d="M3 7L15 31L21 19L15 7H3Z" fill="currentColor" opacity=".5" />
+      <path d="M20 7L26 19L32 7H20Z" fill="currentColor" />
+      <path d="M15 31L20 21L26 33L21 40L15 31Z" fill="currentColor" />
     </svg>
   );
 }
 
-function Wordmark({ inverted = false }: { inverted?: boolean }) {
+export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="flex items-center gap-2.5">
-      <LogoMark className={cn("size-8 shrink-0 rounded-lg", inverted && "ring-1 ring-lavender/40")} />
-      <span className="font-display text-xl font-semibold tracking-wide">VÉRIA</span>
-    </span>
+    <p className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wide text-primary">
+      <span aria-hidden="true" className="h-0.5 w-5 bg-primary" />
+      {children}
+    </p>
   );
 }
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between gap-4">
-        <Link to="/" aria-label="VÉRIA — página inicial" onClick={() => setOpen(false)}>
-          <Wordmark />
+    <header className="relative z-20 border-b border-border bg-card">
+      <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-6 px-5 sm:px-11">
+        <Link
+          to="/"
+          aria-label="VÉRIA, início"
+          onClick={() => setOpen(false)}
+          className="flex shrink-0 items-center gap-2.5"
+        >
+          <LogoMark className="h-10 w-9" />
+          <span className="text-[26px] font-extrabold leading-tight">
+            VÉRIA
+            <span className="mt-0.5 block text-[8px] font-semibold tracking-wide text-muted-foreground">
+              INTELIGÊNCIA ARTIFICIAL COM EQUIDADE
+            </span>
+          </span>
         </Link>
-        <nav aria-label="Seções" className="hidden items-center gap-0.5 xl:flex">
+        <nav aria-label="Navegação principal" className="hidden h-full items-center gap-6 xl:flex">
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               activeOptions={{ exact: true }}
-              className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              activeProps={{ className: "bg-secondary text-primary hover:text-primary" }}
+              className="relative flex h-full items-center whitespace-nowrap text-[13px] font-semibold text-muted-foreground transition-colors hover:text-primary"
+              activeProps={{
+                className:
+                  "text-primary after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-primary",
+              }}
             >
               {item.label}
             </Link>
@@ -63,7 +70,7 @@ export function SiteHeader() {
         </nav>
         <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card xl:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-md hover:bg-accent xl:hidden"
           aria-expanded={open}
           aria-controls="menu-movel"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -71,24 +78,25 @@ export function SiteHeader() {
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
-      </Container>
+      </div>
       {open ? (
-        <nav id="menu-movel" aria-label="Seções" className="border-t border-border bg-background xl:hidden">
-          <Container className="grid gap-1 py-4 sm:grid-cols-2">
-            {NAV.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                activeOptions={{ exact: true }}
-                onClick={() => setOpen(false)}
-                className="flex items-baseline gap-3 rounded-lg px-3 py-3 text-base font-medium"
-                activeProps={{ className: "bg-secondary text-primary" }}
-              >
-                <span className="font-mono text-xs text-muted-foreground">{item.n}</span>
-                {item.label}
-              </Link>
-            ))}
-          </Container>
+        <nav
+          id="menu-movel"
+          aria-label="Navegação principal"
+          className="grid gap-1 border-t border-border px-5 pb-5 pt-3 sm:grid-cols-2 sm:px-11 xl:hidden"
+        >
+          {NAV.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              activeOptions={{ exact: true }}
+              onClick={() => setOpen(false)}
+              className="rounded-md px-3 py-3 text-sm font-semibold text-muted-foreground"
+              activeProps={{ className: "bg-secondary text-primary" }}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
       ) : null}
     </header>
@@ -97,44 +105,45 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-navy text-navy-foreground">
-      <Container className="grid gap-12 py-14 lg:grid-cols-[1.2fr_1fr_1fr]">
-        <div>
-          <Wordmark inverted />
-          <p className="mt-2 text-sm text-lavender">Inteligência Artificial com Equidade</p>
-          <p className="mt-6 max-w-sm font-display text-xl leading-snug">“{SLOGAN}”</p>
+    <footer className="mt-20 border-t border-border bg-card">
+      <Container className="flex flex-wrap items-center justify-between gap-5 pb-6 pt-8">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <LogoMark className="w-6" />
+          <strong className="text-xl font-extrabold">VÉRIA</strong>
+          <span className="ml-1.5 border-l border-border pl-4 text-xs text-muted-foreground">
+            Tecnologia a serviço de oportunidades mais justas.
+          </span>
         </div>
-        <nav aria-label="Rodapé">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-lavender">Seções</h2>
-          <ul className="mt-4 grid gap-2.5 text-sm">
+        <span className="text-[11px] text-muted-foreground">
+          Ideathon WoHackers &amp; DevConverge LATAM HER 2026
+        </span>
+      </Container>
+      <Container>
+        <nav aria-label="Rodapé" className="border-t border-border py-5">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-muted-foreground">
             {NAV.map((item) => (
               <li key={item.to}>
-                <Link to={item.to} className="inline-flex gap-3 hover:text-lavender">
-                  <span className="font-mono text-xs text-lavender/70">{item.n}</span>
+                <Link to={item.to} className="hover:text-primary">
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-        </nav>
-        <div className="text-sm leading-relaxed text-navy-foreground/80">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-lavender">Limites éticos</h2>
-          <p className="mt-4">
+          <p className="mt-4 max-w-3xl text-[11px] leading-relaxed text-muted-foreground">
             A VÉRIA não seleciona candidaturas, não decide contratações, não altera algoritmos de
-            terceiros de forma autônoma e não substitui o julgamento humano responsável.
+            terceiros de forma autônoma e não substitui o julgamento humano responsável. As análises
+            são processadas localmente no navegador, sem envio de dados a servidores externos, em
+            linha com a LGPD e o GDPR.
           </p>
-          <p className="mt-4">
-            As análises são processadas localmente no navegador, sem envio de dados a servidores
-            externos, em linha com a LGPD e o GDPR.
-          </p>
+        </nav>
+        <div className="flex flex-wrap justify-between gap-3 border-t border-border pb-5 pt-4 text-[11px] text-muted-foreground">
+          <span>© 2026 VÉRIA · Valores e dados demonstrativos</span>
+          <span className="flex items-center gap-1.5">
+            <ShieldCheck className="size-3.5" />
+            Análise responsável. Decisão humana.
+          </span>
         </div>
       </Container>
-      <div className="border-t border-navy-foreground/15">
-        <Container className="py-5 text-xs text-navy-foreground/60">
-          © 2026 VÉRIA — Inteligência Artificial com Equidade. Valores e dados apresentados são
-          demonstrativos.
-        </Container>
-      </div>
     </footer>
   );
 }
@@ -151,17 +160,15 @@ export function PageIntro({
   lead: string;
 }) {
   return (
-    <section className="border-b border-border bg-lilac/60">
-      <Container className="py-14 sm:py-20">
-        <p className="font-mono text-xs uppercase tracking-widest text-primary">
-          {n} — {eyebrow}
-        </p>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance sm:text-5xl">
-          {title}
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{lead}</p>
-      </Container>
-    </section>
+    <Container className="pb-2 pt-11">
+      <Eyebrow>
+        {n} · {eyebrow}
+      </Eyebrow>
+      <h1 className="mt-3 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl">
+        {title}
+      </h1>
+      <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">{lead}</p>
+    </Container>
   );
 }
 
@@ -176,23 +183,17 @@ export function SectionHeading({
 }) {
   return (
     <div className="max-w-2xl">
-      {kicker ? (
-        <p className="font-mono text-xs uppercase tracking-widest text-primary">{kicker}</p>
+      {kicker ? <Eyebrow>{kicker}</Eyebrow> : null}
+      <h2 className="mt-2 text-[1.6rem] font-bold leading-snug tracking-tight text-balance">{title}</h2>
+      {children ? (
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{children}</p>
       ) : null}
-      <h2 className="mt-2 font-display text-3xl font-medium leading-tight tracking-tight text-balance">
-        {title}
-      </h2>
-      {children ? <p className="mt-3 leading-relaxed text-muted-foreground">{children}</p> : null}
     </div>
   );
 }
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cn("rounded-2xl border border-border bg-card p-6 shadow-soft", className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn("rounded-lg border border-border bg-card p-6", className)}>{children}</div>;
 }
 
 export function Disclaimer({ className }: { className?: string }) {
@@ -200,31 +201,26 @@ export function Disclaimer({ className }: { className?: string }) {
     <p
       role="note"
       className={cn(
-        "rounded-xl border border-lavender bg-lilac px-4 py-3 text-sm leading-snug text-foreground",
+        "flex items-start gap-2.5 rounded-md border border-accent bg-secondary px-4 py-3 text-[13px] leading-snug text-primary",
         className,
       )}
     >
-      <strong className="font-semibold">Aviso: </strong>
-      {DISCLAIMER}
+      <Info className="mt-0.5 size-4 shrink-0" />
+      <span>{DISCLAIMER}</span>
     </p>
   );
 }
 
 export function NextStep({ to, label }: { to: (typeof NAV)[number]["to"]; label: string }) {
   return (
-    <Container className="mt-20">
-      <Link
-        to={to}
-        className="group flex items-center justify-between gap-6 rounded-2xl bg-navy px-7 py-7 text-navy-foreground transition-colors hover:bg-primary-strong"
-      >
-        <span>
-          <span className="block font-mono text-xs uppercase tracking-widest text-lavender">
-            Continuar
-          </span>
-          <span className="mt-1 block font-display text-2xl">{label}</span>
-        </span>
-        <ArrowRight className="size-6 shrink-0 transition-transform group-hover:translate-x-1" />
-      </Link>
+    <Container className="mt-14">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-[13px] text-muted-foreground">
+        <span>Continue explorando</span>
+        <Link to={to} className="group inline-flex items-center gap-2 text-sm font-semibold text-primary">
+          {label}
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
     </Container>
   );
 }

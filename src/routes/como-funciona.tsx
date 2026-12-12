@@ -80,12 +80,12 @@ function ComoFunciona() {
           {METHOD.map((m) => (
             <li key={m.n}>
               <Card className="h-full">
-                <span className="font-mono text-sm text-primary">0{m.n}</span>
+                <span className="font-semibold tabular-nums text-sm text-primary">0{m.n}</span>
                 <h3 className="mt-2 text-lg font-semibold">{m.title}</h3>
-                <p className="mt-4 rounded-lg bg-secondary px-3 py-2.5 font-mono text-sm leading-relaxed">
+                <p className="mt-4 rounded-lg bg-secondary px-3 py-2.5 font-semibold tabular-nums text-sm leading-relaxed">
                   {m.formula}
                 </p>
-                <p className="mt-3 font-mono text-sm text-primary">Exemplo: {m.example}</p>
+                <p className="mt-3 font-semibold tabular-nums text-sm text-primary">Exemplo: {m.example}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{m.text}</p>
               </Card>
             </li>

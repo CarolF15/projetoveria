@@ -69,7 +69,7 @@ function Problema() {
         </SectionHeading>
         <ul className="grid gap-3 sm:grid-cols-2">
           {PROXIES.map((p) => (
-            <li key={p.name} className="rounded-2xl bg-lilac p-5">
+            <li key={p.name} className="rounded-lg bg-lilac p-5">
               <p className="font-semibold">{p.name}</p>
               <p className="mt-1 text-sm text-muted-foreground">{p.text}</p>
             </li>
@@ -78,23 +78,23 @@ function Problema() {
       </Container>
 
       <Container className="mt-20">
-        <div className="rounded-3xl bg-navy p-8 text-navy-foreground sm:p-12">
-          <p className="font-mono text-xs uppercase tracking-widest text-lavender">Responsabilidade</p>
-          <h2 className="mt-3 max-w-3xl font-display text-3xl leading-tight text-balance sm:text-4xl">
+        <div className="border-l-[3px] border-primary bg-secondary p-8 sm:p-10">
+          <p className="text-[11px] font-extrabold uppercase tracking-wide text-primary">Responsabilidade</p>
+          <h2 className="mt-3 max-w-3xl font-bold text-3xl leading-tight text-balance sm:text-4xl">
             A responsabilidade pela contratação permanece com a empresa contratante.
           </h2>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <div>
-              <h3 className="font-semibold text-lavender">Responsabilidade jurídica</h3>
-              <p className="mt-2 leading-relaxed text-navy-foreground/85">
+              <h3 className="font-semibold text-primary">Responsabilidade jurídica</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">
                 Usar um software de terceiros não transfere o dever de garantir um processo
                 seletivo não discriminatório. Quem contrata responde pelos critérios aplicados,
                 inclusive os automatizados.
               </p>
             </div>
             <div>
-              <h3 className="font-semibold text-lavender">Responsabilidade reputacional</h3>
-              <p className="mt-2 leading-relaxed text-navy-foreground/85">
+              <h3 className="font-semibold text-primary">Responsabilidade reputacional</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">
                 Candidatas e candidatos associam a experiência à marca da empresa, não ao
                 fornecedor do ATS. Conhecer o próprio funil é parte do cuidado com a marca
                 empregadora.

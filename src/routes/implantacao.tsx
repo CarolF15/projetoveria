@@ -102,26 +102,26 @@ function Implantacao() {
             <div
               key={p.name}
               className={cn(
-                "flex flex-col rounded-2xl border p-7 shadow-soft",
-                p.featured ? "border-primary bg-navy text-navy-foreground" : "border-border bg-card",
+                "flex flex-col rounded-lg border p-7 shadow-soft",
+                p.featured ? "border-lavender border-l-4 border-l-primary bg-secondary" : "border-border bg-card",
               )}
             >
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-lg font-semibold">{p.name}</h3>
                 {p.featured ? (
-                  <span className="rounded-full bg-lavender px-2.5 py-1 text-xs font-semibold text-navy">
+                  <span className="rounded-md bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground">
                     Recorrente
                   </span>
                 ) : null}
               </div>
-              <p className="mt-5 font-mono text-2xl font-medium tracking-tight">{p.price}</p>
-              <p className={cn("mt-1 text-sm", p.featured ? "text-lavender" : "text-muted-foreground")}>
+              <p className="mt-5 font-bold tabular-nums text-2xl tracking-tight">{p.price}</p>
+              <p className={cn("mt-1 text-sm", p.featured ? "text-primary" : "text-muted-foreground")}>
                 {p.billing}
               </p>
               <ul className="mt-6 grid gap-3 text-sm">
                 {p.features.map((f) => (
                   <li key={f} className="flex gap-2.5">
-                    <Check className={cn("mt-0.5 size-4 shrink-0", p.featured ? "text-lavender" : "text-primary")} />
+                    <Check className={cn("mt-0.5 size-4 shrink-0", p.featured ? "text-primary" : "text-primary")} />
                     {f}
                   </li>
                 ))}
@@ -136,7 +136,7 @@ function Implantacao() {
         <ol className="mt-8 grid gap-5 md:grid-cols-3">
           {WEEKS.map((w, i) => (
             <li key={w.title} className="relative border-t-2 border-primary pt-5">
-              <span className="font-mono text-xs uppercase tracking-widest text-primary">
+              <span className="text-[11px] font-extrabold uppercase tracking-wide text-primary">
                 Semana {i + 1}
               </span>
               <h3 className="mt-2 text-lg font-semibold">{w.title}</h3>
@@ -151,14 +151,14 @@ function Implantacao() {
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           <Card className="bg-lilac">
             <p className="text-sm font-medium text-muted-foreground">Infraestrutura</p>
-            <p className="mt-2 font-mono text-2xl font-medium">R$ 0 a R$ 150 / mês</p>
+            <p className="mt-2 font-bold tabular-nums text-2xl">R$ 0 a R$ 150 / mês</p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Quase nulo: como a análise roda no navegador, basta hospedagem estática segura.
             </p>
           </Card>
           <Card className="bg-lilac">
             <p className="text-sm font-medium text-muted-foreground">Treinamento da equipe de RH</p>
-            <p className="mt-2 font-mono text-2xl font-medium">R$ 2.500 a R$ 4.000</p>
+            <p className="mt-2 font-bold tabular-nums text-2xl">R$ 2.500 a R$ 4.000</p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Valor pontual estimado para 8 horas de capacitação em letramento de dados e
               governança ética.

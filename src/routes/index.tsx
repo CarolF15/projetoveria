@@ -1,15 +1,20 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Lock, Scale, TriangleAlert, UserCheck } from "lucide-react";
-
-import { Card, Container, SectionHeading, btnPrimary, btnSecondary } from "@/components/site";
 import {
-  DEMO_DATASET,
-  analyzeDataset,
-  formatInt,
-  formatPercent,
-  formatPp,
-  formatRatio,
-} from "@/lib/audit";
+  ArrowRight,
+  ArrowUpRight,
+  Bell,
+  ChartNoAxesCombined,
+  Database,
+  Quote,
+  Scale,
+  ScanSearch,
+  ShieldCheck,
+  Sparkles,
+  Users,
+} from "lucide-react";
+
+import heroAsset from "@/assets/veria-profissionais.jpg.asset.json";
+import { Container, Eyebrow, btnPrimary, btnSecondary } from "@/components/site";
 import { NAV, SLOGAN } from "@/lib/nav";
 
 const DESCRIPTION =
@@ -29,22 +34,28 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const CYCLE = [
+const FLOW = [
+  { icon: Database, title: "Dados do Funil", text: "Resultados do processo" },
+  { icon: ChartNoAxesCombined, title: "Análise de Disparidade", text: "Comparação entre grupos" },
+  { icon: Bell, title: "Alertas Explicáveis", text: "Diferenças com a conta à mostra" },
+  { icon: Users, title: "Decisão e Ação Humana", text: "Investigação responsável" },
+];
+
+const FEATURES = [
   {
-    title: "Dados do Funil",
-    text: "Relatórios padrão exportados do ATS, com contagens por etapa e por grupo.",
+    icon: ScanSearch,
+    title: "Identificar diferenças",
+    text: "Comparamos as taxas de avanço de mulheres e homens, etapa por etapa, com números e cálculos transparentes.",
   },
   {
-    title: "Análise de Disparidade",
-    text: "Taxa de avanço, diferença em pontos percentuais e razão de impacto.",
+    icon: Scale,
+    title: "Entender onde a IA atua",
+    text: "Destacamos as etapas automatizadas e os sinais que merecem atenção, sem confundir diferenças com prova de discriminação.",
   },
   {
-    title: "Alertas Explicáveis",
-    text: "Cada alerta mostra os números que o geraram, em linguagem clara.",
-  },
-  {
-    title: "Decisão e Ação Humana",
-    text: "O RH investiga, registra o status e define o plano de ação.",
+    icon: Users,
+    title: "Apoiar a revisão humana",
+    text: "Transformamos os alertas em perguntas e recomendações para RH, governança e fornecedores de tecnologia.",
   },
 ];
 
@@ -56,166 +67,153 @@ const LIMITS = [
 ];
 
 function Index() {
-  const first = analyzeDataset(DEMO_DATASET)[0];
-
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-lavender/30 blur-3xl"
+      <section className="relative isolate overflow-hidden bg-hero-wash lg:min-h-[565px]">
+        <img
+          src={heroAsset.url}
+          alt="Duas profissionais de tecnologia analisando informações em um notebook"
+          fetchPriority="high"
+          width={1792}
+          height={1008}
+          className="absolute inset-0 -z-20 size-full object-cover object-center"
         />
-        <Container className="relative grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-[1.15fr_0.85fr]">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">
-              Auditoria e governança algorítmica para RH
-            </p>
-            <h1 className="mt-5 font-display text-5xl font-medium leading-[1.05] tracking-tight text-balance sm:text-6xl">
-              Uma camada independente de auditoria para o recrutamento com IA.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              A VÉRIA acompanha o funil dos seus processos seletivos, etapa por etapa, e mostra onde
-              sistemas de triagem e ATS produzem diferenças de avanço entre grupos — para que
-              pessoas responsáveis investiguem e decidam.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/demonstracao" className={btnPrimary}>
-                Explorar Demonstração
-                <ArrowRight className="size-4" />
-              </Link>
-              <Link to="/implantacao" className={btnSecondary}>
-                Ver Modelos de Implantação e Custos
-              </Link>
-            </div>
-            <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <Lock className="size-4 text-primary" /> Processamento 100% local
-              </li>
-              <li className="flex items-center gap-2">
-                <Scale className="size-4 text-primary" /> Em linha com LGPD e GDPR
-              </li>
-              <li className="flex items-center gap-2">
-                <UserCheck className="size-4 text-primary" /> Decisão sempre humana
-              </li>
-            </ul>
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hero-wash/90 lg:hidden" />
+        <div aria-hidden="true" className="hero-fade absolute inset-0 -z-10 hidden lg:block" />
+        <Container className="pb-14 pt-14 lg:pt-16">
+          <span className="inline-flex items-center gap-2 rounded border border-primary/20 bg-secondary px-2.5 py-1.5 text-[11px] font-bold text-primary">
+            <Sparkles className="size-3" />
+            IDEATHON LATAM HER 2026
+          </span>
+          <h1 className="mt-6 text-6xl font-extrabold leading-[1.1] sm:text-[66px]">VÉRIA</h1>
+          <p className="mb-6 mt-2 text-[28px] font-semibold leading-snug text-primary">
+            Inteligência Artificial
+            <br />
+            com Equidade
+          </p>
+          <p className="max-w-[430px] text-[21px] font-semibold leading-normal">{SLOGAN}</p>
+          <p className="mb-6 mt-3.5 max-w-[440px] text-[15px] leading-[1.8] text-muted-foreground">
+            Uma camada de auditoria independente para sistemas de recrutamento e ATS. Tornamos
+            visíveis as diferenças de avanço entre grupos em processos seletivos apoiados por IA,
+            para que pessoas possam investigar e agir com responsabilidade.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/demonstracao" className={btnPrimary}>
+              Explorar Demonstração
+              <ArrowRight className="size-4" />
+            </Link>
+            <Link to="/implantacao" className={btnSecondary}>
+              Ver Modelos de Implantação e Custos
+              <ArrowUpRight className="size-4" />
+            </Link>
           </div>
+          <p className="mt-5 flex items-center gap-1.5 text-xs text-muted-foreground">
+            <ShieldCheck className="size-3.5" />A tecnologia analisa. Pessoas decidem.
+          </p>
+        </Container>
+        <span className="absolute bottom-5 right-7 hidden bg-foreground/60 px-2 py-0.5 text-[10px] text-primary-foreground lg:block">
+          Imagem ilustrativa gerada por IA
+        </span>
+      </section>
 
-          {first ? (
-            <Card className="relative p-7">
-              <div className="flex items-center justify-between gap-3">
-                <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  {DEMO_DATASET.process}
-                </p>
-                <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-muted-foreground">
-                  Dados demonstrativos
-                </span>
-              </div>
-              <h2 className="mt-3 text-lg font-semibold">
-                {first.from} → {first.name}
-              </h2>
-              <div className="mt-6 grid gap-4">
-                {first.groups.map((g, i) => (
-                  <div key={g.group}>
-                    <div className="flex items-baseline justify-between text-sm">
-                      <span className="font-medium">{g.group}</span>
-                      <span className="font-mono">
-                        <span className="text-muted-foreground">
-                          {formatInt(g.approved)} de {formatInt(g.entered)} ·{" "}
-                        </span>
-                        {formatPercent(g.rate)}
-                      </span>
-                    </div>
-                    <div className="mt-2 h-3.5 overflow-hidden rounded-full bg-secondary">
-                      <div
-                        className={i === 0 ? "h-full rounded-full bg-primary" : "h-full rounded-full bg-navy"}
-                        style={{ width: `${g.rate * 100}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-border pt-5">
-                <div>
-                  <dt className="text-xs text-muted-foreground">Diferença</dt>
-                  <dd className="mt-1 font-mono text-2xl font-medium">{formatPp(first.gapPp)}</dd>
+      <section className="border-b border-border bg-card">
+        <Container className="flex flex-col gap-6 py-8 lg:min-h-[125px] lg:flex-row lg:items-center lg:justify-between">
+          <p className="shrink-0 text-[13px] text-muted-foreground lg:max-w-[150px]">
+            Da informação à <strong className="font-bold text-foreground">investigação responsável.</strong>
+          </p>
+          <ol className="grid flex-1 gap-5 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between lg:gap-3">
+            {FLOW.map((step, i) => (
+              <li key={step.title} className="contents">
+                <div className="flex items-center gap-3 text-[13px] font-bold">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-md bg-secondary text-primary">
+                    <step.icon className="size-[19px]" />
+                  </span>
+                  <span>
+                    {step.title}
+                    <small className="block text-[11px] font-normal text-muted-foreground">{step.text}</small>
+                  </span>
                 </div>
-                <div>
-                  <dt className="text-xs text-muted-foreground">Razão de impacto</dt>
-                  <dd className="mt-1 font-mono text-2xl font-medium">{formatRatio(first.ratio)}</dd>
-                </div>
-              </dl>
-              <p className="mt-5 flex items-start gap-2 rounded-xl bg-attention-soft px-3.5 py-3 text-sm text-attention">
-                <TriangleAlert className="mt-0.5 size-4 shrink-0" />
-                Abaixo da referência de 0,80: a etapa de IA merece investigação humana.
-              </p>
-            </Card>
-          ) : null}
+                {i < FLOW.length - 1 ? (
+                  <ArrowRight aria-hidden="true" className="hidden size-[18px] shrink-0 text-lavender lg:block" />
+                ) : null}
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 
-      <Container className="mt-20">
-        <SectionHeading kicker="Ciclo de valor" title="Do dado do funil à decisão humana, em quatro passos.">
-          A VÉRIA não entra no lugar do seu sistema de recrutamento. Ela observa os resultados dele
-          e devolve evidências para quem responde pelo processo.
-        </SectionHeading>
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CYCLE.map((step, i) => (
-            <li key={step.title} className="relative rounded-2xl border border-border bg-card p-6">
-              <span className="font-mono text-sm text-primary">0{i + 1}</span>
-              <h3 className="mt-3 text-lg font-semibold leading-snug">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-              {i < CYCLE.length - 1 ? (
-                <ArrowRight
-                  aria-hidden="true"
-                  className="absolute -right-4 top-1/2 z-10 hidden size-7 -translate-y-1/2 rounded-full border border-border bg-background p-1.5 text-primary lg:block"
-                />
-              ) : null}
-            </li>
+      <Container className="py-14">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <Eyebrow>Equidade que pode ser investigada</Eyebrow>
+            <h2 className="mt-2 text-[1.7rem] font-bold leading-snug">
+              Um olhar mais atento sobre cada oportunidade.
+            </h2>
+            <p className="mt-2 max-w-[620px] text-sm text-muted-foreground">
+              A VÉRIA não escolhe quem deve ser contratado. Ela ajuda a fazer as perguntas certas.
+            </p>
+          </div>
+          <Link to="/problema" className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
+            Entenda o problema
+            <ArrowUpRight className="size-4" />
+          </Link>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {FEATURES.map((f) => (
+            <div key={f.title} className="rounded-lg border border-border bg-card p-6">
+              <span className="grid size-10 place-items-center rounded-md bg-secondary text-primary">
+                <f.icon className="size-[19px]" />
+              </span>
+              <h3 className="mb-2 mt-4.5 text-base font-bold">{f.title}</h3>
+              <p className="text-[13px] leading-relaxed text-muted-foreground">{f.text}</p>
+            </div>
           ))}
-        </ol>
+        </div>
       </Container>
 
-      <section className="mt-20 bg-navy text-navy-foreground">
-        <Container className="grid gap-10 py-16 lg:grid-cols-[1.3fr_1fr] lg:items-center">
-          <blockquote className="font-display text-3xl leading-tight text-balance sm:text-4xl">
-            “{SLOGAN}”
-          </blockquote>
+      <section className="bg-secondary py-11">
+        <Container className="flex items-center gap-7">
+          <Quote aria-hidden="true" className="hidden size-10 shrink-0 text-primary sm:block" />
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-widest text-lavender">
-              O que a VÉRIA não faz
-            </h2>
-            <ul className="mt-4 grid gap-2.5 text-navy-foreground/85">
+            <p className="max-w-[860px] text-xl font-semibold leading-relaxed sm:text-[22px]">
+              “Se a inteligência artificial participa da decisão de quem merece uma oportunidade,
+              precisamos ter meios de verificar se essa decisão é justa.”
+            </p>
+            <small className="mt-3 block text-[11px] uppercase text-primary">
+              O princípio que move a VÉRIA
+            </small>
+          </div>
+        </Container>
+      </section>
+
+      <Container className="pt-14">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <div className="border-l-[3px] border-primary bg-secondary p-6">
+            <h2 className="text-[17px] font-bold">O que a VÉRIA não faz</h2>
+            <ul className="mt-3 grid gap-2 text-[13px] text-muted-foreground">
               {LIMITS.map((l) => (
-                <li key={l} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-lavender" />
-                  {l}
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <Eyebrow>Explore</Eyebrow>
+            <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
+              {NAV.filter((item) => item.to !== "/").map((item) => (
+                <li key={item.to} className="border-t border-border">
+                  <Link to={item.to} className="group flex items-center justify-between gap-4 py-4">
+                    <span>
+                      <span className="block text-xs font-extrabold text-primary">{item.n}</span>
+                      <span className="mt-1 block font-bold">{item.label}</span>
+                      <span className="block text-[13px] text-muted-foreground">{item.summary}</span>
+                    </span>
+                    <ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
-        </Container>
-      </section>
-
-      <Container className="mt-20">
-        <SectionHeading kicker="Explore" title="Conheça a plataforma por seção." />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {NAV.filter((item) => item.to !== "/").map((item) => (
-            <li key={item.to}>
-              <Link
-                to={item.to}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary"
-              >
-                <span className="font-mono text-xs text-muted-foreground">{item.n}</span>
-                <span className="mt-2 text-lg font-semibold">{item.label}</span>
-                <span className="mt-1 text-sm text-muted-foreground">{item.summary}</span>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                  Abrir
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        </div>
       </Container>
     </>
   );

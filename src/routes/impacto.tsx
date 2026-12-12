@@ -39,8 +39,8 @@ function Impacto() {
 
       <Container className="mt-16 grid gap-5 md:grid-cols-2">
         <Card className="p-8">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">Dimensão social</p>
-          <h2 className="mt-3 font-display text-2xl leading-snug">
+          <p className="text-[11px] font-extrabold uppercase tracking-wide text-primary">Dimensão social</p>
+          <h2 className="mt-3 font-bold text-2xl leading-snug">
             Abertura real de oportunidades em tecnologia e liderança.
           </h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
@@ -49,8 +49,8 @@ function Impacto() {
           </p>
         </Card>
         <Card className="p-8">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">Dimensão corporativa</p>
-          <h2 className="mt-3 font-display text-2xl leading-snug">
+          <p className="text-[11px] font-extrabold uppercase tracking-wide text-primary">Dimensão corporativa</p>
+          <h2 className="mt-3 font-bold text-2xl leading-snug">
             Segurança jurídica, conformidade e marca empregadora mais forte.
           </h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
@@ -62,7 +62,7 @@ function Impacto() {
 
       <Container className="mt-20">
         <SectionHeading kicker="Métricas de sucesso" title="O que acompanhar depois da primeira auditoria." />
-        <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
+        <dl className="mt-8 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
           {METRICS.map((m) => (
             <div key={m.name} className="bg-card p-6">
               <dt className="font-semibold">{m.name}</dt>
@@ -76,8 +76,8 @@ function Impacto() {
         <SectionHeading kicker="Roadmap" title="Evolução futura da plataforma." />
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {ROADMAP.map((r, i) => (
-            <li key={r.title} className="rounded-2xl bg-lilac p-6">
-              <span className="font-mono text-xs text-primary">0{i + 1}</span>
+            <li key={r.title} className="rounded-lg bg-lilac p-6">
+              <span className="font-semibold tabular-nums text-xs text-primary">0{i + 1}</span>
               <h3 className="mt-2 font-semibold leading-snug">{r.title}</h3>
               <p className="mt-1.5 text-sm text-muted-foreground">{r.text}</p>
             </li>
@@ -86,11 +86,11 @@ function Impacto() {
       </Container>
 
       <Container className="mt-20">
-        <div className="rounded-3xl bg-navy p-8 text-navy-foreground sm:p-12">
-          <h2 className="max-w-2xl font-display text-3xl leading-tight text-balance sm:text-4xl">
+        <div className="border-l-[3px] border-primary bg-secondary p-8 sm:p-10">
+          <h2 className="max-w-2xl font-bold text-3xl leading-tight text-balance sm:text-4xl">
             O próximo passo é olhar para o seu próprio funil.
           </h2>
-          <p className="mt-4 max-w-xl text-navy-foreground/80">
+          <p className="mt-4 max-w-xl text-muted-foreground">
             Comece pela demonstração e, quando fizer sentido, avalie um piloto com um processo
             seletivo estratégico.
           </p>
