@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Funnel math and CSV parsing live in `src/lib/audit.ts` as pure functions, covered by `src/test/audit.test.ts`. Why: one tested source for every number the panel shows.
+- Funnel data and imported files never reach a server function, API route or database. Why: the product promises browser-only processing.
+- Each site section is its own route file; the section list (order, labels, paths) is `src/lib/nav.ts`, used by header, footer and home. Why: one place to rename or reorder sections.
+- Shared page pieces (header, footer, page intro, cards, disclaimer, button styles) come from `src/components/site.tsx`. Why: keeps the seven pages visually consistent.
+- UI copy is Brazilian Portuguese. Why: the product's audience.

@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ComoFuncionaRouteImport } from './routes/como-funciona'
+import { Route as DemonstracaoRouteImport } from './routes/demonstracao'
+import { Route as ImpactoRouteImport } from './routes/impacto'
+import { Route as ImplantacaoRouteImport } from './routes/implantacao'
+import { Route as ProblemaRouteImport } from './routes/problema'
+import { Route as RecomendacoesRouteImport } from './routes/recomendacoes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComoFuncionaRoute = ComoFuncionaRouteImport.update({
+  id: '/como-funciona',
+  path: '/como-funciona',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemonstracaoRoute = DemonstracaoRouteImport.update({
+  id: '/demonstracao',
+  path: '/demonstracao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpactoRoute = ImpactoRouteImport.update({
+  id: '/impacto',
+  path: '/impacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImplantacaoRoute = ImplantacaoRouteImport.update({
+  id: '/implantacao',
+  path: '/implantacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProblemaRoute = ProblemaRouteImport.update({
+  id: '/problema',
+  path: '/problema',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecomendacoesRoute = RecomendacoesRouteImport.update({
+  id: '/recomendacoes',
+  path: '/recomendacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/como-funciona': typeof ComoFuncionaRoute
+  '/demonstracao': typeof DemonstracaoRoute
+  '/impacto': typeof ImpactoRoute
+  '/implantacao': typeof ImplantacaoRoute
+  '/problema': typeof ProblemaRoute
+  '/recomendacoes': typeof RecomendacoesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/como-funciona': typeof ComoFuncionaRoute
+  '/demonstracao': typeof DemonstracaoRoute
+  '/impacto': typeof ImpactoRoute
+  '/implantacao': typeof ImplantacaoRoute
+  '/problema': typeof ProblemaRoute
+  '/recomendacoes': typeof RecomendacoesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/como-funciona': typeof ComoFuncionaRoute
+  '/demonstracao': typeof DemonstracaoRoute
+  '/impacto': typeof ImpactoRoute
+  '/implantacao': typeof ImplantacaoRoute
+  '/problema': typeof ProblemaRoute
+  '/recomendacoes': typeof RecomendacoesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/como-funciona'
+    | '/demonstracao'
+    | '/impacto'
+    | '/implantacao'
+    | '/problema'
+    | '/recomendacoes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/como-funciona'
+    | '/demonstracao'
+    | '/impacto'
+    | '/implantacao'
+    | '/problema'
+    | '/recomendacoes'
+  id:
+    | '__root__'
+    | '/'
+    | '/como-funciona'
+    | '/demonstracao'
+    | '/impacto'
+    | '/implantacao'
+    | '/problema'
+    | '/recomendacoes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComoFuncionaRoute: typeof ComoFuncionaRoute
+  DemonstracaoRoute: typeof DemonstracaoRoute
+  ImpactoRoute: typeof ImpactoRoute
+  ImplantacaoRoute: typeof ImplantacaoRoute
+  ProblemaRoute: typeof ProblemaRoute
+  RecomendacoesRoute: typeof RecomendacoesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/como-funciona': {
+      id: '/como-funciona'
+      path: '/como-funciona'
+      fullPath: '/como-funciona'
+      preLoaderRoute: typeof ComoFuncionaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demonstracao': {
+      id: '/demonstracao'
+      path: '/demonstracao'
+      fullPath: '/demonstracao'
+      preLoaderRoute: typeof DemonstracaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impacto': {
+      id: '/impacto'
+      path: '/impacto'
+      fullPath: '/impacto'
+      preLoaderRoute: typeof ImpactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/implantacao': {
+      id: '/implantacao'
+      path: '/implantacao'
+      fullPath: '/implantacao'
+      preLoaderRoute: typeof ImplantacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/problema': {
+      id: '/problema'
+      path: '/problema'
+      fullPath: '/problema'
+      preLoaderRoute: typeof ProblemaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recomendacoes': {
+      id: '/recomendacoes'
+      path: '/recomendacoes'
+      fullPath: '/recomendacoes'
+      preLoaderRoute: typeof RecomendacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComoFuncionaRoute: ComoFuncionaRoute,
+  DemonstracaoRoute: DemonstracaoRoute,
+  ImpactoRoute: ImpactoRoute,
+  ImplantacaoRoute: ImplantacaoRoute,
+  ProblemaRoute: ProblemaRoute,
+  RecomendacoesRoute: RecomendacoesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
