@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Bot, FileSpreadsheet, LayoutDashboard, MonitorCheck, ServerOff, Users } from "lucide-react";
 
 import { Card, Container, NextStep, PageIntro, SectionHeading } from "@/components/site";
-import photo from "@/assets/veria-como-funciona.jpg.asset.json";
+import photo from "@/assets/veria-como-funciona-largo.jpg.asset.json";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/como-funciona")({

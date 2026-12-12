@@ -13,8 +13,8 @@ import {
   Users,
 } from "lucide-react";
 
-import heroAsset from "@/assets/veria-hero.jpg.asset.json";
-import { Container, Eyebrow, Photo, btnPrimary, btnSecondary } from "@/components/site";
+import heroAsset from "@/assets/veria-hero-largo.jpg.asset.json";
+import { Banner, Container, Eyebrow, btnPrimary, btnSecondary } from "@/components/site";
 import { NAV, SLOGAN } from "@/lib/nav";
 
 const DESCRIPTION =
@@ -69,47 +69,42 @@ const LIMITS = [
 function Index() {
   return (
     <>
-      <section className="bg-hero-wash">
-        <Container className="grid items-center gap-10 py-12 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:py-14">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded border border-primary/20 bg-secondary px-2.5 py-1.5 text-[11px] font-bold text-primary">
-              <Sparkles className="size-3" />
-              IDEATHON LATAM HER 2026
-            </span>
-            <h1 className="mt-6 text-6xl font-extrabold leading-[1.1] sm:text-[66px]">VÉRIA</h1>
-            <p className="mb-6 mt-2 text-[28px] font-semibold leading-snug text-primary">
-              Inteligência Artificial
-              <br />
-              com Equidade
-            </p>
-            <p className="max-w-[430px] text-[21px] font-semibold leading-normal">{SLOGAN}</p>
-            <p className="mb-6 mt-3.5 max-w-[440px] text-[15px] leading-[1.8] text-muted-foreground">
-              Uma camada de auditoria independente para sistemas de recrutamento e ATS. Tornamos
-              visíveis as diferenças de avanço entre grupos em processos seletivos apoiados por IA,
-              para que pessoas possam investigar e agir com responsabilidade.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/demonstracao" className={btnPrimary}>
-                Explorar Demonstração
-                <ArrowRight className="size-4" />
-              </Link>
-              <Link to="/implantacao" className={btnSecondary}>
-                Ver Modelos de Implantação e Custos
-                <ArrowUpRight className="size-4" />
-              </Link>
-            </div>
-            <p className="mt-5 flex items-center gap-1.5 text-xs text-muted-foreground">
-              <ShieldCheck className="size-3.5" />A tecnologia analisa. Pessoas decidem.
-            </p>
-          </div>
-          <Photo
-            src={heroAsset.url}
-            alt="Duas profissionais de tecnologia analisando informações em um notebook"
-            width={1024}
-            height={1024}
-          />
-        </Container>
-      </section>
+      <Banner
+        src={heroAsset.url}
+        alt="Duas profissionais de tecnologia analisando informações em um notebook"
+        width={1792}
+        height={1008}
+        size="hero"
+      >
+        <span className="inline-flex items-center gap-2 rounded border border-primary/20 bg-card px-2.5 py-1.5 text-[11px] font-bold text-primary">
+          <Sparkles className="size-3" />
+          IDEATHON LATAM HER 2026
+        </span>
+        <h1 className="mt-5 text-5xl font-extrabold leading-[1.1] lg:text-[66px]">VÉRIA</h1>
+        <p className="mb-5 mt-2 text-2xl font-semibold leading-snug text-primary lg:text-[28px]">
+          Inteligência Artificial
+          <br />
+          com Equidade
+        </p>
+        <p className="max-w-[430px] text-lg font-semibold leading-normal lg:text-[21px]">{SLOGAN}</p>
+        <p className="mb-6 mt-3 max-w-[440px] text-sm leading-relaxed text-foreground/85 lg:text-[15px] lg:leading-[1.8]">
+          Uma camada de auditoria independente para sistemas de recrutamento e ATS, para que pessoas
+          possam investigar e agir com responsabilidade.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link to="/demonstracao" className={btnPrimary}>
+            Explorar Demonstração
+            <ArrowRight className="size-4" />
+          </Link>
+          <Link to="/implantacao" className={btnSecondary}>
+            Ver Modelos de Implantação e Custos
+            <ArrowUpRight className="size-4" />
+          </Link>
+        </div>
+        <p className="mt-4 inline-flex items-center gap-1.5 rounded bg-card px-2 py-1 text-xs text-muted-foreground">
+          <ShieldCheck className="size-3.5" />A tecnologia analisa. Pessoas decidem.
+        </p>
+      </Banner>
 
       <section className="border-b border-border bg-card">
         <Container className="flex flex-col gap-6 py-8 lg:min-h-[125px] lg:flex-row lg:items-center lg:justify-between">

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 
 import { Card, Container, NextStep, PageIntro, SectionHeading } from "@/components/site";
-import photo from "@/assets/veria-implantacao.jpg.asset.json";
+import photo from "@/assets/veria-implantacao-largo.jpg.asset.json";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 

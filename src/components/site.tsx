@@ -115,33 +115,43 @@ export function SiteFooter() {
   );
 }
 
-export function Photo({
+export function Banner({
   src,
   alt,
   width,
   height,
-  className,
+  size,
+  children,
 }: {
   src: string;
   alt: string;
   width: number;
   height: number;
-  className?: string;
+  size: "hero" | "page";
+  children: ReactNode;
 }) {
   return (
-    <figure className={cn("relative overflow-hidden rounded-lg border border-border shadow-soft", className)}>
+    <section className="relative isolate overflow-hidden bg-hero-wash">
       <img
         src={src}
         alt={alt}
         width={width}
         height={height}
         fetchPriority="high"
-        className="block h-auto w-full"
+        className="block h-auto w-full md:absolute md:inset-0 md:-z-10 md:size-full md:object-cover md:object-right"
       />
-      <figcaption className="absolute bottom-2 right-2 bg-foreground/60 px-2 py-0.5 text-[10px] text-primary-foreground">
+      <Container
+        className={cn(
+          "flex flex-col justify-center py-9 md:py-10",
+          size === "hero" ? "md:min-h-[min(56.25vw,640px)]" : "md:min-h-[min(42.8vw,420px)]",
+        )}
+      >
+        <div className={size === "hero" ? "md:max-w-[46%]" : "md:max-w-[37%] lg:max-w-[40%]"}>{children}</div>
+      </Container>
+      <span className="absolute right-3 top-3 bg-foreground/60 px-2 py-0.5 text-[10px] text-primary-foreground md:bottom-3 md:top-auto">
         Imagem ilustrativa gerada por IA
-      </figcaption>
-    </figure>
+      </span>
+    </section>
   );
 }
 
@@ -158,25 +168,32 @@ export function PageIntro({
   lead: string;
   image?: { src: string; alt: string };
 }) {
-  return (
-    <Container
-      className={cn(
-        "pb-2 pt-11",
-        image && "grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-12",
-      )}
-    >
-      <div>
-        <Eyebrow>
-          {n} · {eyebrow}
-        </Eyebrow>
-        <h1 className="mt-3 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl">
-          {title}
-        </h1>
-        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">{lead}</p>
-      </div>
-      {image ? <Photo src={image.src} alt={image.alt} width={1536} height={1024} /> : null}
-    </Container>
+  const text = (
+    <>
+      <Eyebrow>
+        {n} · {eyebrow}
+      </Eyebrow>
+      <h1 className="mt-3 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-balance md:text-[26px] lg:text-4xl">
+        {title}
+      </h1>
+      <p
+        className={cn(
+          "mt-3 max-w-3xl text-[15px] leading-relaxed md:text-sm lg:text-[15px]",
+          image ? "text-foreground/85" : "text-muted-foreground",
+        )}
+      >
+        {lead}
+      </p>
+    </>
   );
+  if (image) {
+    return (
+      <Banner src={image.src} alt={image.alt} width={1904} height={816} size="page">
+        {text}
+      </Banner>
+    );
+  }
+  return <Container className="pb-2 pt-11">{text}</Container>;
 }
 
 export function SectionHeading({

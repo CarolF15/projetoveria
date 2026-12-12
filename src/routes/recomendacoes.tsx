@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Bot, Users } from "lucide-react";
 
 import { Card, Container, NextStep, PageIntro, SectionHeading } from "@/components/site";
-import photo from "@/assets/veria-recomendacoes.jpg.asset.json";
+import photo from "@/assets/veria-recomendacoes-largo.jpg.asset.json";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/recomendacoes")({

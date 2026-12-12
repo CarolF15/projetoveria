@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { Card, Container, PageIntro, SectionHeading, btnPrimary, btnSecondary } from "@/components/site";
-import photo from "@/assets/veria-impacto.jpg.asset.json";
+import photo from "@/assets/veria-impacto-largo.jpg.asset.json";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/impacto")({
