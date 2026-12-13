@@ -1,3 +1,11 @@
+<p>
+  <a href="https://lovable.dev">
+    <img src="https://lovable.dev/img/logo/lovable-logo-icon.svg" alt="Símbolo oficial da Lovable" width="40" height="40">
+  </a>
+  <br>
+  Desenvolvido com <a href="https://lovable.dev">Lovable</a>.
+</p>
+
 # VÉRIA — Auditoria de Viés em Processos Seletivos
 
 > A tecnologia deve reconhecer talentos, não reproduzir preconceitos.
