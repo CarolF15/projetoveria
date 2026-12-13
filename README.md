@@ -1,6 +1,4 @@
-[![Símbolo oficial da Lovable](https://lovable.dev/img/logo/lovable-logo-icon.svg)](https://lovable.dev)
-
-Desenvolvido com [Lovable](https://lovable.dev).
+[![Desenvolvido com Lovable](https://projetoveria.lovable.app/__l5e/assets-v1/7a5c7670-92ba-4248-9598-400628e2d8f2/lovable-readme-badge.svg)](https://lovable.dev)
 
 # VÉRIA — Auditoria de Viés em Processos Seletivos
 
