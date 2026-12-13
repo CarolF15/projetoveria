@@ -1,10 +1,6 @@
-<p>
-  <a href="https://lovable.dev">
-    <img src="https://lovable.dev/img/logo/lovable-logo-icon.svg" alt="Símbolo oficial da Lovable" width="40" height="40">
-  </a>
-  <br>
-  Desenvolvido com <a href="https://lovable.dev">Lovable</a>.
-</p>
+[![Símbolo oficial da Lovable](https://lovable.dev/img/logo/lovable-logo-icon.svg)](https://lovable.dev)
+
+Desenvolvido com [Lovable](https://lovable.dev).
 
 # VÉRIA — Auditoria de Viés em Processos Seletivos
 
