@@ -50,19 +50,7 @@ A proposta é ajudar empresas a perceberem problemas que poderiam passar desperc
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
-
-- **Framework:** [TanStack Start](https://tanstack.com/start)
-- **Biblioteca:** React 19
-- **Linguagem:** TypeScript
-- **Estilização:** Tailwind CSS v4
-- **Tipografia:** Manrope e Bodoni Moda
-- **Arquitetura:** processamento local no navegador e módulos de auditoria estatística.
-- **Testes:** testes unitários para os módulos de auditoria.
-
----
-
-## 🚀 Como Executar Localmente
+## 🚀 Como Executar o Projeto
 
 **1. Clone o repositório:**
 
