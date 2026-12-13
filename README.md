@@ -1,6 +1,6 @@
-[![Desenvolvido com Lovable](https://projetoveria.lovable.app/__l5e/assets-v1/7a5c7670-92ba-4248-9598-400628e2d8f2/lovable-readme-badge.svg)](https://lovable.dev)
-
 # VÉRIA — Auditoria de Viés em Processos Seletivos
+
+[![Desenvolvido com Lovable](https://projetoveria.lovable.app/__l5e/assets-v1/7a5c7670-92ba-4248-9598-400628e2d8f2/lovable-readme-badge.svg)](https://lovable.dev)
 
 > A tecnologia deve reconhecer talentos, não reproduzir preconceitos.
 
@@ -57,6 +57,17 @@ A proposta é ajudar empresas a perceberem problemas que poderiam passar desperc
 A VÉRIA nasceu de uma reflexão sobre o papel da tecnologia nos processos de recrutamento.
 
 Mais do que automatizar tarefas, acreditamos que ferramentas tecnológicas também precisam ser avaliadas quanto aos seus impactos. A proposta é contribuir para processos seletivos mais transparentes, responsáveis e justos.
+
+---
+
+## 👥 Colaboradoras
+
+| Nome                              | GitHub                                               |
+| --------------------------------- | ---------------------------------------------------- |
+| Caroline Ferreira Santos          | [@CarolF15](https://github.com/CarolF15)             |
+| Bianca de Aquino Feitoza          | [@biancaafeitoza](https://github.com/biancaafeitoza) |
+| Jessica Pereira da Silva          | [@jessiepsx](https://github.com/jessiepsx)           |
+| Maria Eduarda Florencio Fernandes | A definir                                            |
 
 ---
 
