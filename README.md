@@ -50,34 +50,6 @@ A proposta é ajudar empresas a perceberem problemas que poderiam passar desperc
 
 ---
 
-## 🚀 Como Executar o Projeto
-
-**1. Clone o repositório:**
-
-```bash
-git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-```
-
-**2. Entre na pasta do projeto:**
-
-```bash
-cd SEU-REPOSITORIO
-```
-
-**3. Instale as dependências:**
-
-```bash
-npm install
-```
-
-**4. Inicie o ambiente de desenvolvimento:**
-
-```bash
-npm run dev
-```
-
----
-
 ## 🌱 Objetivo do Projeto
 
 A VÉRIA nasceu de uma reflexão sobre o papel da tecnologia nos processos de recrutamento.
